@@ -70,8 +70,8 @@ class ContactApp:
 
         button_names = [
             ("Add Contact", "#15803d", self.add_contact),
-            ("Update Contact", "#2563eb", None),
-            ("Delete Contact", "#dc2626", None),
+            ("Update Contact", "#2563eb", self.update_contact),
+            ("Delete Contact", "#dc2626", self.delete_contact),
             ("Clear Fields", "#64748b", self.clear_fields)
         ]
 
@@ -154,6 +154,7 @@ class ContactApp:
             fill="both", expand=True,
             padx=15, pady=(5, 15)
         )
+        self.table.bind("<<TreeviewSelect>>", self.select_contact)
 
     def create_field(self, parent, text, row, column):
         tk.Label(
@@ -223,6 +224,7 @@ class ContactApp:
 
             self.table.insert(
                 "", "end",
+                iid=contact.phone,
                 values=(
                     contact.name,
                     contact.phone,
@@ -237,7 +239,66 @@ class ContactApp:
         self.phone_entry.delete(0, tk.END)
         self.email_entry.delete(0, tk.END)
         self.address_entry.delete(0, tk.END)
+    def select_contact(self, event):
+        selected = self.table.selection()
 
+        if not selected:
+            return
+
+        contact = self.manager.find_contact(selected[0])
+
+        if contact is None:
+            return
+
+        self.clear_fields()
+
+        self.name_entry.insert(0, contact.name)
+        self.phone_entry.insert(0, contact.phone)
+        self.email_entry.insert(0, contact.email)
+        self.address_entry.insert(0, contact.address)
+
+    def update_contact(self):
+        selected = self.table.selection()
+
+        if not selected:
+            messagebox.showwarning("Warning", "Select a contact first")
+            return
+
+        try:
+            self.manager.update_contact(
+                selected[0],
+                self.name_entry.get(),
+                self.phone_entry.get(),
+                self.email_entry.get(),
+                self.address_entry.get()
+            )
+
+            self.show_all()
+            self.clear_fields()
+
+        except ValueError as error:
+            messagebox.showerror("Error", str(error))
+
+    def delete_contact(self):
+        selected = self.table.selection()
+
+        if not selected:
+            messagebox.showwarning("Warning", "Select a contact first")
+            return
+
+        confirm = messagebox.askyesno(
+            "Delete Contact",
+            "Are you sure you want to delete this contact?"
+        )
+
+        if confirm:
+            try:
+                self.manager.delete_contact(selected[0])
+                self.show_all()
+                self.clear_fields()
+
+            except ValueError as error:
+                messagebox.showerror("Error", str(error))
 def main():
     root = tk.Tk()
     app = ContactApp(root)
