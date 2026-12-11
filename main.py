@@ -156,6 +156,12 @@ class ContactApp:
             padx=15, pady=(5, 15)
         )
         self.table.bind("<<TreeviewSelect>>", self.select_contact)
+        try:
+            self.manager.load_contacts()
+            self.show_all()
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Load Error", str(error))
+            root.destroy()
 
     def create_field(self, parent, text, row, column):
         tk.Label(
@@ -206,7 +212,7 @@ class ContactApp:
                 self.email_entry.get(),
                 self.address_entry.get()
             )
-
+            self.save_data()
             self.show_all()
             self.clear_fields()
 
@@ -273,6 +279,7 @@ class ContactApp:
                 self.email_entry.get(),
                 self.address_entry.get()
             )
+            self.save_data()
 
             self.show_all()
             self.clear_fields()
@@ -295,6 +302,7 @@ class ContactApp:
         if confirm:
             try:
                 self.manager.delete_contact(selected[0])
+                self.save_data()
                 self.show_all()
                 self.clear_fields()
 
@@ -315,6 +323,11 @@ class ContactApp:
         sorted_contacts = merge_sort(contacts)
 
         self.display_contacts(sorted_contacts)
+    def save_data(self):
+        try:
+            self.manager.save_contacts()
+        except OSError as error:
+            messagebox.showerror("Save Error", str(error))
 def main():
     root = tk.Tk()
     app = ContactApp(root)
