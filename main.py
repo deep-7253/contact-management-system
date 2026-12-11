@@ -1,6 +1,6 @@
 
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from contact_manager import ContactManager
 
 
@@ -69,14 +69,16 @@ class ContactApp:
         buttons.pack(fill="x", padx=15, pady=15)
 
         button_names = [
-            ("Add Contact", "#15803d"),
-            ("Update Contact", "#2563eb"),
-            ("Delete Contact", "#dc2626"),
-            ("Clear Fields", "#64748b")
+            ("Add Contact", "#15803d", self.add_contact),
+            ("Update Contact", "#2563eb", None),
+            ("Delete Contact", "#dc2626", None),
+            ("Clear Fields", "#64748b", self.clear_fields)
         ]
 
-        for text, colour in button_names:
-            self.create_button(buttons, text, colour).pack(
+        for text, colour, command in button_names:
+            self.create_button(
+                buttons, text, colour, command
+            ).pack(
                 side="left", expand=True, fill="x", padx=3
             )
 
@@ -179,10 +181,12 @@ class ContactApp:
 
         return entry
 
-    def create_button(self, parent, text, colour):
+
+    def create_button(self, parent, text, colour, command=None):
         return tk.Button(
             parent,
             text=text,
+            command=command,
             bg=colour,
             fg="white",
             font=("Arial", 11, "bold"),
@@ -192,6 +196,47 @@ class ContactApp:
             pady=10
         )
 
+    def add_contact(self):
+        try:
+            self.manager.add_contact(
+                self.name_entry.get(),
+                self.phone_entry.get(),
+                self.email_entry.get(),
+                self.address_entry.get()
+            )
+
+            self.show_all()
+            self.clear_fields()
+
+        except ValueError as error:
+            messagebox.showerror("Error", str(error))
+
+    def show_all(self):
+        self.display_contacts(self.manager.get_all_contacts())
+
+    def display_contacts(self, contacts):
+        for row in self.table.get_children():
+            self.table.delete(row)
+
+        for i, contact in enumerate(contacts):
+            tag = "even" if i % 2 == 0 else "odd"
+
+            self.table.insert(
+                "", "end",
+                values=(
+                    contact.name,
+                    contact.phone,
+                    contact.email,
+                    contact.address
+                ),
+                tags=(tag,)
+            )
+
+    def clear_fields(self):
+        self.name_entry.delete(0, tk.END)
+        self.phone_entry.delete(0, tk.END)
+        self.email_entry.delete(0, tk.END)
+        self.address_entry.delete(0, tk.END)
 
 def main():
     root = tk.Tk()
