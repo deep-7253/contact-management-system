@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from contact_manager import ContactManager
+from algorithms import linear_search, merge_sort
 
 
 class ContactApp:
@@ -103,15 +104,15 @@ class ContactApp:
         )
 
         self.create_button(
-            search_frame, "Search", "#2563eb"
+            search_frame, "Search", "#2563eb", self.search_contacts
         ).pack(side="left", padx=3)
 
         self.create_button(
-            search_frame, "Sort A-Z", "#7c3aed"
+            search_frame, "Sort A-Z", "#7c3aed", self.sort_contacts
         ).pack(side="left", padx=3)
 
         self.create_button(
-            search_frame, "Show All", "#475569"
+            search_frame, "Show All", "#475569", self.show_all
         ).pack(side="left", padx=3)
 
         # Contact table
@@ -299,6 +300,21 @@ class ContactApp:
 
             except ValueError as error:
                 messagebox.showerror("Error", str(error))
+    def search_contacts(self):
+        query = self.search_entry.get()
+
+        contacts = self.manager.get_all_contacts()
+
+        results = linear_search(contacts, query)
+
+        self.display_contacts(results)
+
+    def sort_contacts(self):
+        contacts = self.manager.get_all_contacts()
+
+        sorted_contacts = merge_sort(contacts)
+
+        self.display_contacts(sorted_contacts)
 def main():
     root = tk.Tk()
     app = ContactApp(root)
