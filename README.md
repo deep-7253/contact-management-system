@@ -1,66 +1,25 @@
+This is my contact management system project for COM5013 Algorithms and Data Structures. I made this application using Python and Tkinter. The user can add new contacts, update their details, delete contacts and search for contacts. There is also a sort button to arrange the contacts in alphabetical order.
 
-# Contact Management System
+I used a dictionary to store the contacts because it makes finding contacts by phone number faster. I used linear search for searching and merge sort for sorting. I also used binary search and bubble sort to compare how different algorithms perform.
 
-## Project Overview
+The contact details are saved in a JSON file so when the user closes and opens the application again the details are still there. The application also checks for empty names, empty phone numbers and duplicate phone numbers.
 
-This project is a Python-based Contact Management System
-developed for COM5013 Algorithms and Data Structures.
+I used pytest to check if the functions are working properly. I also did performance testing with 100, 1000 and 5000 contacts. The results showed that merge sort was faster than bubble sort when the number of contacts increased.
 
-The application will allow users to store, search, update,
-delete and sort contact information.
+To install the required packages use
 
-## Planned Features
+pip install -r requirements.txt
 
-- Add new contacts
-- View all contacts
-- Search for contacts
-- Update existing contacts
-- Delete contacts
-- Sort contacts alphabetically
-- Save and load contact information
+To open the application use
 
-## Data Structures and Algorithms
+python main.py
 
-- Python lists
-- Python dictionaries (hash maps)
-- Linear search
-- Binary search
-- Bubble sort
-- Merge sort
+To run the automated tests use
 
-## Technologies
+python -m pytest test_contacts.py -v
 
-- Python
-- Visual Studio Code
-- Git and GitHub
-- pytest
-- Faker
-- Matplotlib
+To run the performance test use
 
-## How to Run
+python performance_test.py
 
-Install the required packages:
-
-    python -m pip install -r requirements.txt
-
-Run the application:
-
-    python main.py
-
-## Testing
-
-The project will include functional, edge-case,
-performance and scalability testing.
-
-## Development Status
-
-Currently under development.
-
-The initial project structure and welcome screen
-have been completed.
-
-## Module
-
-COM5013 - Algorithms and Data Structures
-
-CW1 Project
+I used GitHub to keep track of the changes I made during the development of this project. I also used GitHub issues to manage different tasks.
